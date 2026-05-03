@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My todo</title>
+    <link href="./src/output.css" rel="stylesheet">
+</head>
+
+<body class="bg-indigo-400">
+    <div class="flex flex-col justify-center items-center min-h-screen">
+        <div class="bg-indigo-50 p-4 rounded-lg shadow-lg w-full max-w-md flex flex-col items-center">
+            <h1 class="text-3xl font-medium uppercase">My todo list💎</h1>
+            <div class="flex justify-center mt-4 items-center">
+                <input type="text" placeholder="Add a new todo"
+                    class="border rounded px-4 py-1.5 outline-0 border-black" id="input">
+                <button class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-950 cursor-pointer"
+                    id="btn">Add</button>
+            </div>
+        </div>
+        <div class="mt-4 bg-indigo-50 p-4 rounded-lg shadow-lg w-full max-w-md" id="todo-list"></div>
+    </div>
+
+    <script>
+        let btn = document.getElementById("btn");
+        let input = document.getElementById("input");
+        let todoList = document.getElementById("todo-list");
+
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (input.value == "") {
+                let toastMsg = document.createElement("div");
+                toastMsg.classList.add("bg-red-500", "text-white", "px-4", "py-2", "rounded", "fixed", "top-4", "right-4",);
+                toastMsg.innerText = "Please enter a task!";
+                setTimeout(() => {
+                    toastMsg.remove();
+                }, 1000);
+                document.body.appendChild(toastMsg);
+            } else {
+             let newDiv = document.createElement("div")
+             newDiv.classList.add("flex","justify-between","bg-blue-700","items-center","px-2","py-2","space-x-2","mb-2")
+             newDiv.innerHTML =`<div class="flex items-center gap-2"><input type="checkbox" onchange="toggleTask(this)"><span class="text-white">${input.value}</span></div> <button class="bg-red-600 text-white py-1 px-2 rounded-lg cursor-pointer" onclick="removeTask(this)">Delete</button>`
+             input.value = ""
+             todoList.appendChild(newDiv)
+            }
+        })
+        
+        function removeTask(button) {
+            button.parentElement.remove();
+        }
+        
+        function toggleTask(checkbox) {
+            const label = checkbox.parentElement.querySelector('span');
+            if (checkbox.checked) {
+                label.style.cssText = 'text-decoration: line-through; color: red;';
+            } else {
+                label.style.textDecoration = 'none';
+                label.style.color = 'white';
+            }
+        }
+    </script>
+</body>
+
+</html>
